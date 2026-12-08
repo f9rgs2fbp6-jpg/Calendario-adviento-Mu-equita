@@ -1,0 +1,259 @@
+
+/* =====================================
+   1. CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #fff1f3, #fce4ec, #fff8f0);
+    color: #713c50;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   2. PORTADA
+===================================== */
+
+.portada {
+    padding: 75px 20px 55px;
+    background: linear-gradient(135deg, #f8d7df, #fff0e8);
+}
+
+.subtitulo {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #a45b75;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    color: #783c54;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    color: #c45d7c;
+    font-style: italic;
+}
+
+.descripcion {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.dedicatoria {
+    max-width: 550px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+/* =====================================
+   3. CALENDARIO
+===================================== */
+
+.calendario {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.calendario h2 {
+    font-size: 32px;
+    color: #a34f6b;
+    margin-bottom: 15px;
+}
+
+.calendario > p {
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   4. CONTENEDOR DE REGALOS
+===================================== */
+
+#contenedor-regalos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* =====================================
+   5. TARJETAS
+===================================== */
+
+.regalo {
+    min-height: 170px;
+    padding: 25px 15px;
+    border: 1px solid #f0c5d1;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 5px 15px rgba(150, 70, 100, 0.10);
+    color: #87465e;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-family: inherit;
+}
+
+.regalo:hover:not(:disabled) {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(150, 70, 100, 0.18);
+}
+
+.regalo:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.regalo .numero {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.regalo .nombre {
+    display: block;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.regalo .estado {
+    display: block;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.regalo.abierto {
+    background: #fff0f4;
+    border-color: #d98da5;
+}
+
+/* =====================================
+   6. VENTANA DE SORPRESA
+===================================== */
+
+.ventana {
+    position: fixed;
+    inset: 0;
+    background: rgba(50, 25, 38, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.ventana.oculta {
+    display: none;
+}
+
+.contenido-ventana {
+    background: #fff8f5;
+    padding: 40px 25px;
+    border-radius: 25px;
+    max-width: 450px;
+    width: 100%;
+    position: relative;
+    animation: aparecer 0.4s ease;
+}
+
+.contenido-ventana h2 {
+    color: #bd5d7c;
+    margin-bottom: 20px;
+}
+
+.contenido-ventana p {
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.cerrar {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    color: #a34f6b;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =====================================
+   7. CONTADOR
+===================================== */
+
+.contador {
+    padding: 35px 20px;
+    background: #f8dfe6;
+    line-height: 2;
+}
+
+/* =====================================
+   8. NIEVE
+===================================== */
+
+.nieve {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 999;
+    animation: caer linear forwards;
+}
+
+/* =====================================
+   9. ANIMACIONES
+===================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   10. CELULARES
+===================================== */
+
+@media (max-width: 650px) {
+    #contenedor-regalos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .regalo {
+        min-height: 145px;
+        padding: 18px 10px;
+    }
+
+    .calendario {
+        padding: 40px 15px;
+    }
+
+    .dedicatoria {
+        font-size: 14px;
+    }
+}
